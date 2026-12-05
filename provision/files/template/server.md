@@ -24,7 +24,7 @@
 ### 本番環境: {サイト名}
 
 - ドメイン名: {example.com}
-- 別名ドメイン: {www.example.com等、カンマ区切り}
+- 別名ドメイン: {[www.example.com等、カンマ区切り](http://www.example.com等、カンマ区切り)}
 - デフォルトサーバー: {yes/no}
 - Linuxアカウント名: {example_prod}
 - GitHubアカウント: {example_github_user}
@@ -34,7 +34,7 @@
 - ドキュメントルート: {/var/www/example_prod等、指定がある場合のみ}
 - 追加設定: {特記事項があれば記載}
 
-### ステージング環境: {サイト名}
+### ステージング環境: {サイト名または該当なし}
 
 - ドメイン名: {stg.example.com}
 - 別名ドメイン: {なし}
@@ -47,7 +47,7 @@
 - ドキュメントルート: {デフォルト}
 - 追加設定: {なし}
 
-### 開発環境: {サイト名}
+### 開発環境: {サイト名または該当なし}
 
 - ドメイン名: {dev.example.com}
 - 別名ドメイン: {なし}
@@ -107,7 +107,7 @@
 ### SSL証明書
 
 - 取得方法: {Let's Encrypt (dehydrated)/その他}
-- 連絡先メールアドレス: {admin@example.com}
+- 連絡先メールアドレス: {<admin@example.com>}
 - 自動更新: {有効/無効}
 
 ### Fail2ban
