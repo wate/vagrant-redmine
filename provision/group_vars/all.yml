@@ -1118,6 +1118,17 @@ redmine_users:
         value: |
           クライアントの担当者を表すユーザーです。
           ※このアカウントを利用しない場合はロックしてください。
+  ## MD-Ticketとの連携の検証用(test-data/md-ticket/README.md)
+  ## APIキーは構築の後に画面から発行し、ファイルには書かない
+  md_ticket_user:
+    firstname: 連携検証
+    lastname: MD-Ticket
+    mail: md_ticket_user@example.com
+    hide_mail: true
+    password: md_ticket_user_password
+    mail_notification: none
+    admin: false
+    auto_watch_on: false
 
 ## --------------------
 ## グループ
@@ -1650,6 +1661,25 @@ redmine_projects:
             content: "{{ lookup('file', 'files/wiki/home/support.md') }}"
           Sidebar: "{{ redmine_wiki_page_sidebar }}"
           Help: "{{ redmine_wiki_page_help }}"
+  ## MD-Ticketとの連携の検証用(test-data/md-ticket/README.md)
+  ## アイデアのトラッカーは、対応するトラッカーがない種別の振る舞いを見るため、あえて入れない
+  md-ticket:
+    name: MD-Ticket連携の検証
+    description: MD-Ticketとredmineスキルの連携を検証するプロジェクトです
+    is_public: false
+    modules:
+      - issue_tracking
+    members:
+      - login: md_ticket_user
+        role: 開発者
+      - login: admin
+        role: 管理者
+    trackers:
+      - 要望
+      - タスク
+      - 不具合
+    issue_queries: []
+    time_entry_queries: []
 
 ## --------------------
 ## 添付ファイル
