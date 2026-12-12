@@ -79,9 +79,7 @@ redmine_plugins:
   #   # cron_job:
   #   #   cmd: cd {{ redmine_root }}/plugins && XAPIAN_CJK_NGRAM=true ruby redmine_dmsf/extra/xapian_indexer.rb -v
   #   #   minute: 10
-  # # redmine_messenger:
-  # #   repo: https://github.com/alphanodes/redmine_messenger.git
-  # #  version: main
+
 
 ## --------------------
 ## インストールするテーマ
