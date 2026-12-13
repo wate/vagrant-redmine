@@ -12,7 +12,12 @@
   roles:
     - role: report
       tags: role_report
-  tasks: []
+  tasks:
+    - name: Fetch install package SBOM file
+      ansible.builtin.fetch:
+        src: "{{ report_sbom_dir }}/{{ report_sbom_filename }}"
+        dest: "{{ report_dir }}/{{ inventory_hostname }}/"
+        flat: true
   post_tasks:
     - name: Cleanup packages
       ansible.builtin.apt:
