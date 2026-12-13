@@ -50,6 +50,10 @@ redmine_plugins:
   redmica_ui_extension:
     repo: https://github.com/redmica/redmica_ui_extension.git
     version: master
+  ## AI Helper(MCPサーバーだけを使う。モデルプロファイルとAPIキーは構築の後に管理画面で入れる)
+  redmine_ai_helper:
+    repo: https://github.com/haru/redmine_ai_helper.git
+    version: main
   redmine_oauth:
     repo: https://github.com/kontron/redmine_oauth.git
     version: main
@@ -289,6 +293,15 @@ redmine_roles:
     id: 3
     ## 権限
     append_permissions:
+      ## AI Helper
+      # AI Helperの利用
+      - view_ai_helper
+      # AI Helperの設定
+      - settings_ai_helper
+      # ヘルスレポートの削除
+      - delete_ai_helper_health_reports
+      # ヘルスレポートの編集
+      - edit_ai_helper_health_reports
       ## チケットテンプレート
       # テンプレートの編集
       - edit_issue_templates
@@ -339,6 +352,9 @@ redmine_roles:
   - name: 開発者
     id: 4
     append_permissions:
+      ## AI Helper
+      # AI Helperの利用
+      - view_ai_helper
       ## プロジェクト
       # プロジェクトの編集
       - edit_project
@@ -1667,6 +1683,7 @@ redmine_projects:
     is_public: false
     modules:
       - issue_tracking
+      - ai_helper
     members:
       - login: md_ticket_user
         role: 開発者
@@ -2155,6 +2172,12 @@ nginx_vhosts:
           limit_except GET HEAD POST PUT DELETE OPTIONS PATCH { allow all; }
           proxy_pass http://redmine;
           include proxy_params;
+          # AI Helperの応答を流す(SSE)ため、バッファーを切る
+          proxy_http_version 1.1;
+          proxy_set_header Connection "";
+          proxy_buffering off;
+          proxy_cache off;
+          proxy_set_header X-Accel-Buffering no;
       - pattern: "/\\.ht"
         match_type: "~"
         content: "deny all;"
