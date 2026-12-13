@@ -1,0 +1,16 @@
+/* custom/assets/stylesheets/all.css */
+
+/* MPA向けのページ遷移トランジションを有効化 */
+@view-transition {
+  navigation: auto;
+}
+
+/* ページをまたいで共通して存在する要素に名前を付ける */
+/* ブラウザが同じ名前の要素を"同じもの"として扱い、滑らかに連続して見せる */
+.top-menu {
+  view-transition-name: top-menu;
+}
+
+#footer {
+  view-transition-name: site-footer;
+}

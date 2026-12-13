@@ -41,9 +41,6 @@ redmine_plugins:
   redmine_issue_templates:
     repo: https://github.com/agileware-jp/redmine_issue_templates.git
     version: master
-  view_customize:
-    repo: https://github.com/onozaty/redmine-view-customize.git
-    version: master
   redmine_dashboard:
     repo: https://github.com/jgraichen/redmine_dashboard.git
     version: main
@@ -2010,6 +2007,10 @@ redmine_customize:
       label_open_trackers_description: すべてのチケット種別の説明を表示
       text_select_apply_tracker: このチケット種別を適用
       label_view_previous_annotation: この更新以前の注釈
+  ## 全ページで読み込むCSS(ページ遷移のトランジション)
+  assets:
+    - src: files/redmine/assets/stylesheets/all.css
+      dest: stylesheets/all.css
 
 ## ---------
 ## ログインバナーに表示するロゴのテキスト
