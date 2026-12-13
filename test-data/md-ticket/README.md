@@ -26,7 +26,7 @@ APIキーは、ファイルにもリポジトリにも書き残しません。
 3. ログアウトし、`admin`で同じ操作をする。管理者のキーは、`redmine`スキルのE2Eテストの前提データの投入と後片付けに使う
 
 ```bash
-export REDMINE_URL=http://localhost:8080
+export REDMINE_URL=http://localhost:18080
 export REDMINE_API_KEY=(md_ticket_userのキー)
 export REDMINE_ADMIN_API_KEY=(adminのキー)
 ```

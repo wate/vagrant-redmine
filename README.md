@@ -43,10 +43,10 @@ vagrant up    # 初回は box の取得とプロビジョニングで 20〜40 �
 vagrant ssh   # 仮想マシンへログイン
 ```
 
-| 用途    | URL                    |
-| ------- | ---------------------- |
-| Redmine | http://localhost:8080/ |
-| mailpit | http://localhost:8025/ |
+| 用途    | URL                     |
+| ------- | ----------------------- |
+| Redmine | http://localhost:18080/ |
+| mailpit | http://localhost:8025/  |
 
 `vagrant-hostsupdater` を入れている場合は、以下のURLでもアクセスできます。
 
@@ -60,7 +60,7 @@ vagrant ssh   # 仮想マシンへログイン
 | box                      | `debian-13`                                            |
 | メモリ / CPU             | 4096 MB / 4                                            |
 | プライベートネットワーク | `192.168.33.101`                                       |
-| ポートフォワード         | 80 -> 8080、8025 -> 8025、22 -> 2222                   |
+| ポートフォワード         | 80 -> 18080、8025 -> 8025、22 -> 2222                  |
 | ホスト名                 | `redmine.local`(環境変数 `VAGRANT_VM_DOMAIN` で変更可) |
 
 プロビジョニング

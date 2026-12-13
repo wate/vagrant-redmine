@@ -103,6 +103,21 @@ tasks:
     cmds:
       - ansible-playbook report.yml
       - task: notify:report
+  redmine:api-key:
+    desc: Redmineの利用者のAPIキーを表示する(例 task redmine:api-key -- md_ticket_user)。キーがなければ作る
+    vars:
+      RUBY_SCRIPT: >-
+        user = User.find_by_login(ENV.fetch("REDMINE_LOGIN")) or abort("利用者が見つかりません: #{ENV["REDMINE_LOGIN"]}");
+        puts user.api_key
+      REMOTE_COMMAND: >-
+        cd /opt/redmine &&
+        sudo -u redmine env RAILS_ENV=production REDMINE_LOGIN={{shellQuote .CLI_ARGS}}
+        bin/rails runner {{shellQuote .RUBY_SCRIPT}}
+    preconditions:
+      - sh: test -n {{shellQuote .CLI_ARGS}}
+        msg: "ログイン名を指定してください(例 task redmine:api-key -- md_ticket_user)"
+    cmds:
+      - vagrant ssh -c {{shellQuote .REMOTE_COMMAND}}
   destroy:
     desc: サーバーを破棄する
     preconditions:
